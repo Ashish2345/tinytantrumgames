@@ -22,7 +22,7 @@ const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 17c3-7 9-
 function page({ depth, file, title, description, active, body, canonical, image, ld, rootLinks }) {
   const img = SITE + '/' + (image || 'assets/img/social-card.jpg');
   const L = rootLinks && !FLAT ? (t => '/' + t) : (t => rel(depth, t));
-  const nav = [['Games', '', 'home'], ['Support', 'support/', 'support'], ['Privacy', 'privacy/', 'privacy']];
+  const nav = [['Games', '', 'home'], ['Pawflick', 'pawflick/', 'pawflick'], ['Support', 'support/', 'support'], ['Privacy', 'privacy/', 'privacy']];
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -64,9 +64,12 @@ ${body(L)}
     ${C.games.map(g => `<a href="${L(g.slug + '/')}">${esc(g.name)}</a>`).join('\n    ')}
     <a href="${L('support/')}">Support</a>
     <a href="${L('privacy/')}">Privacy</a>
+    <a href="${L('pawflick/')}">Pawflick</a>
+    <a href="${L('support/')}#contact">Contact</a>
     <a href="${L('terms/')}">Terms</a>
+    <a href="${L('refund/')}">Refunds</a>
   </nav>
-  <small>© ${YEAR} ${esc(C.studio)} · Made in ${esc(C.country)} · ${esc(C.email)}</small>
+  <small>© ${YEAR} ${esc(C.owner)}, trading as ${esc(C.studio)} · ${esc(C.address)} · ${esc(C.email)} · ${esc(C.phone)}</small>
 </div></footer>
 ${html_hasVideo(body(L)) ? VIDEO_JS : ''}</body>
 </html>
@@ -113,7 +116,7 @@ page({
 <section class="hero home-hero">
 <div class="hero-fx" aria-hidden="true">${FX}</div>
 <div class="wrap hero-grid"><div>
-  <p class="label enter" style="--d:0">Indie mobile games · ${esc(C.country)}</p>
+  <p class="label enter" style="--d:0">Indie games &amp; apps · ${esc(C.country)}</p>
   <h1 style="margin-top:14px"><span class="w" style="--d:1">Tiny</span> <span class="w" style="--d:2">games.</span><br><span class="w" style="--d:3">Big</span> <span class="w" style="--d:4"><span class="tantrum">tantrums.</span></span></h1>
   <p class="intro enter" style="--d:5">${esc(C.intro)}</p>
   <ul class="facts enter" style="--d:6">
@@ -129,6 +132,19 @@ page({
   </figure>
 </div></section>
 <div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="ticker-track">${TICKER}${TICKER}</div></div></div>
+<section class="games" id="apps"><div class="wrap">
+  <h2>Our apps</h2>
+  <div class="grid">
+  <article class="card">
+    <div class="card-body">
+      <div class="card-head"><div><h3><a href="${L('pawflick/')}">Pawflick</a></h3><span class="pill soon">Launching soon</span></div></div>
+      <p>Turn one photo of your pet into a short, funny AI video. Your dog wishes everyone a happy new year, your cat asks someone to be their Valentine, and more.</p>
+      <ul class="chips"><li>From $3.99 per video</li><li>No subscription</li><li>Animals only</li></ul>
+      <div class="card-links"><a class="btn primary" href="${L('pawflick/')}">See Pawflick</a><a class="quiet" href="${L('refund/')}">Refunds</a></div>
+    </div>
+  </article>
+  </div>
+</div></section>
 <section class="games" id="games"><div class="wrap">
   <h2>Our games</h2>
   <div class="grid">
@@ -156,7 +172,7 @@ ${C.games.some(g => g.video) ? `<section class="trailers"><div class="wrap">
     <p>Questions, bugs or ideas? Write to ${emailSpan()}. A real person reads every message.</p>
   </div>
   <ul>
-    <li><b>Money</b>Free games, paid for by ads. Some ads are optional and give you a bonus.</li>
+    <li><b>Money</b>Free games, paid for by ads. Some ads are optional and give you a bonus. Pawflick is a paid web app: you pay once per video, through our reseller Paddle.</li>
     <li><b>Your data</b>No sign-up needed. Each game's privacy page lists exactly what it stores and why.</li>
     <li><b>Ads partner</b>Google AdMob, with Google's consent form where the law requires it.</li>
   </ul>
@@ -300,42 +316,160 @@ page({
   <p class="meta label">Last updated ${niceDate(C.policyUpdated)}</p>
   <h2>Game privacy policies</h2>
   <ul>${C.games.map(g => `<li><a href="${L(g.slug + '/privacy/')}">${esc(g.name)} Privacy Policy</a></li>`).join('')}</ul>
+  <h2>Pawflick</h2>
+  <p>Pawflick is a web app that turns a photo of your pet into a short AI video. To do that it collects:</p>
+  <ul>
+    <li><b>Your email address</b>, to send you your video and receipt</li>
+    <li><b>The photo you upload</b>, used only to create your video</li>
+    <li><b>The video we create</b> for you</li>
+    <li><b>Basic technical data</b> such as IP address and browser type, to keep the service working and secure</li>
+  </ul>
+  <p><b>Payments</b> are handled by Paddle.com, our Merchant of Record, under its own privacy policy. We never see or store your full card details.</p>
+  <p><b>How we use it:</b> to create and deliver your video, process purchases and refunds, give support, check uploads against our content rules and prevent misuse. We do not sell your personal information and we do not use your photos to train AI models.</p>
+  <p><b>Service providers:</b> Paddle (payments), an AI video generation provider (to make your video), our hosting provider (to run the site and store files) and an email provider (to send your video). They only process your data to provide their service to us.</p>
+  <p><b>How long we keep it:</b> uploaded photos are deleted within 30 days. Videos can be downloaded for 30 days and are then deleted. Email and order records are kept as long as needed for support, refunds and tax or legal requirements.</p>
+  <p><b>Your rights:</b> you can ask us to access, correct or delete your personal information at any time by emailing ${emailSpan()}. If you live in the EU, UK or certain US states, you may have extra rights under local law, and we will honour them. Pawflick is not directed at children under 13.</p>
+  <p>We are based in ${esc(C.country)}, and our providers may process data in other countries. We take reasonable steps to keep it protected.</p>
   <h2>This website</h2>
   <p>This website has no accounts, no forms, no analytics, no advertising and no cookies. Fonts and images are served from this site itself. Our hosting provider may keep standard server logs (such as IP address, browser type and the page requested) for a short time to keep the site secure and working.</p>
   <h2>Contact</h2>
-  <p>${C.owner ? esc(C.owner) + ', ' : ''}${esc(C.studio)}, ${esc(C.country)} · ${emailSpan()}</p>
+  <p>${C.owner ? esc(C.owner) + ', trading as ' : ''}${esc(C.studio)} · ${esc(C.address)} · ${emailSpan()} · ${esc(C.phone)}</p>
 </article></div>`
 });
 
 // ---------- terms ----------
 page({
   depth: 1, file: 'terms/index.html', canonical: 'terms/',
-  title: `Terms of Use · ${C.studio}`, description: `Terms for playing ${C.studio} games.`,
+  title: `Terms & Conditions · ${C.studio}`, description: `Terms for ${C.studio} games and apps, including Pawflick.`,
   body: L => `
 <div class="wrap doc"><article class="paper">
   <p class="label">${esc(C.studio)}</p>
-  <h1 style="margin-top:10px">Terms of Use</h1>
+  <h1 style="margin-top:10px">Terms &amp; Conditions</h1>
   <p class="meta label">Last updated ${niceDate(C.policyUpdated)}</p>
-  <p class="summary">Play fair, have fun, and don't copy or resell our games.</p>
-  <h2>Using our games</h2>
-  <p>Our games are provided free of charge for your personal, non-commercial entertainment. By downloading or playing them you agree to these terms and to the terms of the store you downloaded them from.</p>
-  <h2>What you may not do</h2>
+  <p class="summary">These terms apply to all games, apps and services from ${esc(C.owner)}, trading as ${esc(C.studio)} (“we”, “us”), including the Pawflick web app. By using them or making a purchase, you agree to these terms.</p>
+  <h2>Who we are</h2>
   <ul>
-    <li>copy, modify, resell or redistribute the games or their art, music or code</li>
-    <li>reverse engineer, cheat with third-party tools, or interfere with ads</li>
-    <li>use the games in any way that breaks the law</li>
+    <li><b>Legal name:</b> ${esc(C.owner)} (sole trader), trading as ${esc(C.studio)}</li>
+    <li><b>Address:</b> ${esc(C.address)}</li>
+    <li><b>Email:</b> ${emailSpan()}</li>
+    <li><b>Phone:</b> ${esc(C.phone)}</li>
   </ul>
-  <h2>In-game items</h2>
-  <p>Coins, drops, upgrades and other in-game items have no real-world value and cannot be exchanged for money. They are stored on your device and, in games that offer it, backed up to your game account.</p>
-  <h2>Ads</h2>
-  <p>Our games show ads from third parties such as Google AdMob. We are not responsible for the content of those ads or the sites they link to.</p>
-  <h2>No warranty</h2>
-  <p>The games are provided “as is”. We work hard to keep them bug-free but cannot promise they will always work without interruption. To the extent the law allows, we are not liable for any loss arising from using them, including lost game progress.</p>
-  <h2>Changes</h2>
-  <p>We may update the games and these terms. The date above shows the latest version.</p>
+  <h2>Payments and our reseller (Paddle)</h2>
+  <p>Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns. Paddle's <a href="https://www.paddle.com/legal/checkout-buyer-terms" rel="noopener">Buyer Terms</a> also apply to your purchase. Prices are shown in US dollars at checkout, and taxes are calculated and collected by Paddle where they apply.</p>
+  <h2>Pawflick purchases</h2>
+  <p>Pawflick creates short AI-generated videos from a photo of an animal you upload. A purchase gives you the number of videos shown at checkout. Each video is a one-time digital product: there is no subscription and no automatic renewal. You can download your video for 30 days after it is created, so please save a copy.</p>
+  <h2>Your uploads</h2>
+  <p>You must only upload photos you own or have permission to use, and only photos of animals. You must not upload or try to create:</p>
+  <ul>
+    <li>photos or videos of real people, including face swaps or deepfakes</li>
+    <li>content that imitates a real person's voice or likeness</li>
+    <li>sexual, violent, hateful, illegal or harmful content</li>
+    <li>content that infringes someone else's copyright or trademark</li>
+  </ul>
+  <p>We automatically reject uploads that contain human faces or fail our moderation checks, and we may refuse or remove any content that breaks these rules.</p>
+  <h2>Ownership and licence</h2>
+  <p>You keep ownership of the photos you upload, and you let us process them only to create your video and run the service. Once paid for, you may use your video for personal, non-commercial purposes, including sharing it on social media. The service, its templates, software and branding belong to us.</p>
+  <h2>AI-generated results</h2>
+  <p>Videos are made by AI and may not be perfect. Results depend on the photo you upload. You can see a free preview before you pay, and our <a href="${L('refund/')}">Refund Policy</a> applies to every purchase.</p>
+  <h2>Our games</h2>
+  <p>Our games are free for your personal, non-commercial entertainment and also follow the terms of the store you downloaded them from. Please don't copy, modify, resell or redistribute the games or their art, music or code, reverse engineer them, cheat with third-party tools, or interfere with ads. Coins, drops, upgrades and other in-game items have no real-world value and cannot be exchanged for money. The games show ads from third parties such as Google AdMob, and we are not responsible for the content of those ads.</p>
+  <h2>Refunds</h2>
+  <p>Paid purchases come with a 30-day money-back guarantee. See our <a href="${L('refund/')}">Refund Policy</a>.</p>
+  <h2>Availability and liability</h2>
+  <p>Our games and apps are provided “as is”. We work hard to keep them working, but cannot promise they will always be available or error-free, and we may change or retire templates and features. To the extent the law allows, we are not liable for indirect or consequential losses, including lost game progress, and our total liability for any claim is limited to the amount you paid for the purchase in question. Nothing here limits consumer rights that cannot be excluded by law.</p>
+  <h2>Children</h2>
+  <p>Pawflick is not directed at children under 13. If you are under 18, please use it with permission from a parent or guardian.</p>
+  <h2>Changes and governing law</h2>
+  <p>We may update these terms; the date above shows the latest version. These terms are governed by the laws of Nepal, without affecting mandatory consumer protection rights in your country of residence.</p>
   <h2>Contact</h2>
-  <p>${emailSpan()}</p>
+  <p>${emailSpan()} · ${esc(C.phone)}</p>
 </article></div>`
+});
+
+// ---------- refund policy ----------
+page({
+  depth: 1, file: 'refund/index.html', canonical: 'refund/',
+  title: `Refund Policy · ${C.studio}`, description: `Refund policy for ${C.studio} purchases, including Pawflick.`,
+  body: L => `
+<div class="wrap doc"><article class="paper">
+  <p class="label">${esc(C.studio)}</p>
+  <h1 style="margin-top:10px">Refund Policy</h1>
+  <p class="meta label">Last updated ${niceDate(C.policyUpdated)}</p>
+  <p class="summary">Every purchase comes with a 30-day money-back guarantee.</p>
+  <h2>30-day money-back guarantee</h2>
+  <p>If you are not satisfied with your purchase from ${esc(C.owner)}, trading as ${esc(C.studio)} (including Pawflick), you can request a full refund within 30 days of the date of purchase.</p>
+  <h2>How to request a refund</h2>
+  <ul>
+    <li>Contact Paddle, our Merchant of Record, at <a href="https://paddle.net" rel="noopener">paddle.net</a>, or</li>
+    <li>email ${emailSpan()} with your order number and the email address you used at checkout.</li>
+  </ul>
+  <p>Refunds are processed by Paddle.com to your original payment method.</p>
+  <h2>Before you buy</h2>
+  <p>You can see a free watermarked preview of your video before paying. At checkout you confirm that you understand you have 30 days from the date of purchase to request a refund.</p>
+  <h2>Contact</h2>
+  <p>${emailSpan()} · ${esc(C.phone)} · ${esc(C.address)}</p>
+</article></div>`
+});
+
+// ---------- Pawflick (web app) ----------
+page({
+  depth: 1, file: 'pawflick/index.html', canonical: 'pawflick/', active: 'pawflick',
+  title: `Pawflick · Turn your pet's photo into a funny video · ${C.studio}`,
+  description: 'Upload one photo of your dog, cat or any animal, pick a template and get a short, funny AI video. From $3.99 per video. No subscription.',
+  ld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Pawflick', url: `${SITE}/pawflick/`, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', author: ORG, publisher: ORG,
+    offers: [{ '@type': 'Offer', name: '1 video', price: '3.99', priceCurrency: 'USD' }, { '@type': 'Offer', name: '3 videos', price: '8.99', priceCurrency: 'USD' }] },
+  body: L => `
+<section class="hero"><div class="wrap">
+  <p class="label enter" style="--d:0">Pawflick · a ${esc(C.studio)} app · <span class="pill soon">Launching soon</span></p>
+  <h1 class="enter" style="margin-top:14px;--d:1">Your pet. Starring in their own <span class="tantrum">video.</span></h1>
+  <p class="intro enter" style="--d:2">Upload one photo of your dog, cat or any animal. Pick a template. Get a short, funny video ready to share, in about a minute.</p>
+  <ul class="facts enter" style="--d:3"><li>from $3.99 per video</li><li>no subscription</li><li>free preview</li><li>works in your browser</li></ul>
+</div></section>
+<div class="wrap">
+<section class="game-body">
+  <div class="prose">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Upload</b> one clear photo of your pet.</li>
+      <li><b>Choose a template</b> from our seasonal and trending effects.</li>
+      <li><b>Preview for free</b>: see a watermarked preview before you pay.</li>
+      <li><b>Pay once and download</b> your full-quality video, with no watermark.</li>
+    </ol>
+    <h2>Templates</h2>
+    <ul class="features">
+      <li>Happy New Year: your pet in a party hat, with fireworks behind them</li>
+      <li>Be My Valentine: your pet asks someone special to be their Valentine (from January)</li>
+      <li>Talking Pet: your pet “says” a funny message in a friendly cartoon voice</li>
+    </ul>
+    <h2>Pricing</h2>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Pack</th><th>Price</th><th>What you get</th></tr></thead><tbody>
+      <tr><td data-label="Pack">1 video</td><td data-label="Price">$3.99</td><td data-label="What you get">One full-quality video, no watermark</td></tr>
+      <tr><td data-label="Pack">3 videos</td><td data-label="Price">$8.99</td><td data-label="What you get">Three videos, any templates</td></tr>
+    </tbody></table></div>
+    <p>One-time payment in US dollars. No subscription and no account needed. Every purchase has a <a href="${L('refund/')}">30-day money-back guarantee</a>.</p>
+    <h2>Content rules</h2>
+    <ul>
+      <li>Pawflick animates <b>animals only</b>. Photos that show human faces are automatically rejected.</li>
+      <li>We do not offer face swaps, deepfakes or voice impersonation of real people. Talking-pet voices are generic cartoon voices.</li>
+      <li>Every upload is checked by automated moderation before a video is made.</li>
+      <li>Only upload photos you own or have permission to use.</li>
+    </ul>
+    <div class="faq">
+      <h2 style="margin-top:14px">Questions</h2>
+      <details><summary>Do I need an account?</summary><p>No. You enter your email address so we can send you your video and receipt.</p></details>
+      <details><summary>What if I don't like my video?</summary><p>You see a free preview before you pay. If you are still not happy, you can ask for a full refund within 30 days.</p></details>
+      <details><summary>How long can I download my video?</summary><p>For 30 days after it is made. Please save a copy. Uploaded photos are deleted within 30 days.</p></details>
+      <details><summary>Which animals work?</summary><p>Dogs, cats and most pets. A clear, well-lit photo where your pet's face is easy to see works best.</p></details>
+      <p>Still have a question? Email ${emailSpan()} or call ${esc(C.phone)}.</p>
+    </div>
+  </div>
+  <aside class="spec">
+    <p class="label">Fact sheet</p>
+    <dl><dt>Price</dt><dd>From $3.99 per video</dd><dt>Billing</dt><dd>One-time, no subscription</dd><dt>Refunds</dt><dd>30-day money-back guarantee</dd><dt>Works on</dt><dd>Any web browser</dd><dt>Account</dt><dd>None needed</dd><dt>Payments</dt><dd>Paddle.com, Merchant of Record</dd></dl>
+  </aside>
+</section>
+<p class="hint" style="margin:0 0 40px">Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.</p>
+</div>`
 });
 
 // ---------- support ----------
@@ -346,6 +480,9 @@ page({
 <div class="wrap doc"><article class="paper">
   <p class="label">${esc(C.studio)}</p>
   <h1 style="margin-top:10px">Support</h1>
+  <h2 id="contact">Contact</h2>
+  <ul><li><b>Email:</b> ${emailSpan()}</li><li><b>Phone:</b> ${esc(C.phone)}</li><li><b>Address:</b> ${esc(C.address)}</li><li><b>Owner:</b> ${esc(C.owner)}, trading as ${esc(C.studio)}</li></ul>
+  <p>For Pawflick orders and refunds you can also contact Paddle, our Merchant of Record, at <a href="https://paddle.net" rel="noopener">paddle.net</a>.</p>
   <p class="summary">Email ${emailSpan()}. Tell us the game, your phone model and what happened. We usually reply within 2 working days.</p>
   ${C.games.map(g => `<h2>${esc(g.name)}</h2>\n  <ul>${(g.faq || []).map(([q, a]) => `<li><b>${esc(q)}</b> ${esc(a)}</li>`).join('')}</ul>\n  <p><a href="${L(g.slug + '/')}">Game page</a> · <a href="${L(g.slug + '/privacy/')}">Privacy policy</a></p>`).join('\n  ')}
   <h2>Deleting your data</h2>
@@ -372,7 +509,7 @@ fs.writeFileSync(path.join(OUT, 'app-ads.txt'), /^pub-\d{16}$/.test(pub)
   ? `google.com, ${pub}, DIRECT, f08c47fec0942fa0\n`
   : `# app-ads.txt for ${C.domain}\n# Put your AdMob publisher ID (pub-1234567890123456) in site.config.json → admobPublisherId and rebuild.\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-const urls = ['', 'support/', 'privacy/', 'terms/'].concat(...C.games.map(g => [g.slug + '/', g.slug + '/privacy/']));
+const urls = ['', 'pawflick/', 'support/', 'privacy/', 'terms/', 'refund/'].concat(...C.games.map(g => [g.slug + '/', g.slug + '/privacy/']));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}/${u}</loc><lastmod>${C.policyUpdated}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'favicon.svg'), LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace(/currentColor/g, '#1C1233'));
 // Cloudflare Pages / Netlify headers: security + long cache for fonts/images

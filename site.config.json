@@ -3,12 +3,14 @@
   "domain": "tinytantrumgames.com",
   "tagline": "Tiny games. Big tantrums.",
   "intro": "We make small, silly phone games you can learn in five seconds and lose to in thirty. No accounts needed. Just one more try.",
-  "owner": "",
+  "owner": "Aashish Rayamajhi",
   "country": "Nepal",
   "email": "support@tinytantrumgames.com",
+  "phone": "+977 9823380132",
+  "address": "Raniban, Ward No. 1, Nagarjun Municipality, Kathmandu 44660, Nepal",
   "admobPublisherId": "pub-3302799747819205",
   "googlePlayDeveloperUrl": "",
-  "policyUpdated": "2026-10-02",
+  "policyUpdated": "2026-12-18",
   "games": [
     {
       "slug": "snack-stuck",
